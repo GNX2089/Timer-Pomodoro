@@ -23,4 +23,4 @@ pomodoro-timer/
 
 Просто открой `index.html` в браузере.
 
-Для полноценной PWA-установки лучше загрузить папку на GitHub Pages, потому что service worker и PWA требуют HTTPS или localhost.
+Работает через PWA-установку: загружена папка на GitHub Pages, после чего скомпилировано в apk файл.
