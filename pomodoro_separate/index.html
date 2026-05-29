@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Помодоро">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Таймер Помодоро</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M8 2h8M12 7v5l3 2" stroke="white" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="13" r="8" stroke="white" stroke-width="2.2"/></svg>
+        </div>
+        <div>
+          <h1>Таймер Помодоро</h1>
+          <p class="subtitle">Работа, перерывы, музыка и статистика — в одном файле.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Приложение таймера">
+      <section class="card timer-card" aria-label="Таймер">
+        <div class="stats">
+          <div class="stat"><b id="todayCount">0</b><span>помодоро сегодня</span></div>
+          <div class="stat"><b id="cycleText">Цикл 1 из 4</b><span>текущий цикл</span></div>
+          <div class="stat"><b id="stateText">Готов</b><span>состояние</span></div>
+        </div>
+
+        <div class="ring-wrap" id="ringWrap">
+          <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+            <defs><linearGradient id="grad" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#8a7cff"/><stop offset="100%" stop-color="#42e8b4"/></linearGradient></defs>
+            <circle class="track" cx="120" cy="120" r="104" fill="none" stroke-width="13"/>
+            <circle id="progressCircle" class="progress" cx="120" cy="120" r="104" fill="none" stroke-width="13" stroke-dasharray="653.45" stroke-dashoffset="653.45"/>
+          </svg>
+          <div class="time-face" id="timeFace">
+            <div>
+              <div class="mode-label" id="modeLabel">Работа</div>
+              <div class="time" id="timeText">25:00</div>
+              <div class="hint" id="hintText">Нажми «Старт», чтобы начать сессию</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="startBtn" type="button">Старт</button>
+          <button class="btn" id="pauseBtn" type="button">Пауза</button>
+          <button class="btn warn" id="skipBtn" type="button">Пропустить</button>
+          <button class="btn danger" id="resetBtn" type="button">Сброс</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card panel" aria-label="Настройки интервалов">
+          <h2>Интервалы</h2>
+          <div class="field">
+            <div class="field-head"><label for="workRange">Время работы, мин</label><input class="number" id="workNumber" type="number" min="1" max="180" step="1"></div>
+            <input id="workRange" type="range" min="1" max="180" step="1" data-key="workMinutes">
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="shortRange">Короткий перерыв, мин</label><input class="number" id="shortNumber" type="number" min="1" max="90" step="1"></div>
+            <input id="shortRange" type="range" min="1" max="90" step="1" data-key="shortMinutes">
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="longRange">Длинный перерыв, мин</label><input class="number" id="longNumber" type="number" min="1" max="120" step="1"></div>
+            <input id="longRange" type="range" min="1" max="120" step="1" data-key="longMinutes">
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="cyclesRange">Циклов до длинного перерыва</label><input class="number" id="cyclesNumber" type="number" min="1" max="12" step="1"></div>
+            <input id="cyclesRange" type="range" min="1" max="12" step="1" data-key="cyclesBeforeLong">
+          </div>
+        </section>
+
+        <section class="card panel" aria-label="Музыка и звуки">
+          <h2>Музыка для работы</h2>
+          <select id="trackSelect" aria-label="Выбор трека">
+            <option value="lofi">Lo-fi</option>
+            <option value="rain">Звуки дождя</option>
+            <option value="white">Белый шум</option>
+            <option value="piano">Фортепиано</option>
+          </select>
+          <div class="player-actions">
+            <button class="btn good" id="musicBtn" type="button">Вкл. музыку</button>
+            <button class="btn" id="randomBtn" type="button">Случайный трек</button>
+          </div>
+          <div class="volume-row">
+            <input id="volumeRange" type="range" min="0" max="100" step="1" aria-label="Громкость">
+            <span id="volumeText">35%</span>
+          </div>
+          <p class="small-note">На телефонах звук запускается только после первого касания экрана — это правило мобильных браузеров.</p>
+        </section>
+
+        <section class="card panel" aria-label="Дополнительные действия">
+          <h2>Данные</h2>
+          <button class="btn danger" id="resetAllBtn" type="button" class="full-width">Сбросить все настройки</button>
+          <p class="small-note">Настройки и счётчик за сегодня сохраняются в localStorage этого браузера.</p>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
